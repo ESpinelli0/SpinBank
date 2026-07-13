@@ -1,4 +1,6 @@
 import sqlite3
+import connection
 
-def conectar(conexao):
-    pass
+def conectar():
+    return sqlite3.connect("database.db")
+    
