@@ -1,6 +1,5 @@
 import sqlite3
-import connection
 
 def conectar():
-    return sqlite3.connect("database.db")
+    return sqlite3.connect("app_folder/database_folder/database.db")
     

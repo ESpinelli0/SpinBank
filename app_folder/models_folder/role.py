@@ -1,6 +1,6 @@
 from enum import Enum
 
-class Role:
+class Role(Enum):
     CLIENTE = 1
     FUNCIONARIO = 2
     GERENTE = 3

@@ -1,9 +1,6 @@
-from database_folder.connection import conectar
-from models_folder.usuario import Usuario
-import sqlite3
-
-def criar_table_usuarios(conexao):
+def criar_tabelas(conexao):
     cursor = conexao.cursor()
+    # Usuario
     cursor.execute("""
                 CREATE TABLE IF NOT EXISTS usuario(
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -14,4 +11,6 @@ def criar_table_usuarios(conexao):
                         data_criacao TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                         );
 """)
+    # Resto das tabelas
+    
     conexao.commit()
