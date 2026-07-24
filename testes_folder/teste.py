@@ -1,19 +1,7 @@
-from bcrypt import *
-from app_folder.security_folder.security import verificar_senha, gerar_hash
+from app_folder.database_folder.connection import conectar
 
-def main():
-    senha: str = input("Digite sua senha: ").encode()
-    print(senha)
-    senha_hash = gerar_hash(senha.decode())
-    print(senha_hash)
-    senha2:str = input("Digite a senha novamente !").encode()
-    senha_hash2 = gerar_hash(senha2.decode())
-    print(senha_hash2)
-    if senha_hash == senha_hash2:
-        print("Login aprovado !")
-    else:
-        print("login inválido !")
-
-
-if __name__ == "__main__":
-    main()
+conexao = conectar()
+cursor = conexao.cursor()
+cursor.execute("DELETE FROM usuario")
+cursor.execute("DELETE FROM sqlite_sequence WHERE name='usuario'")
+conexao.commit()

@@ -2,6 +2,7 @@ import bcrypt
 
 
 def gerar_hash(senha: str) -> str:
+    senha = senha.strip()
     return bcrypt.hashpw(
         senha.encode(),
         bcrypt.gensalt()
